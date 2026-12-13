@@ -1,104 +1,48 @@
-Medicare Provider Fraud Detection — Milestone 2
+# FraudLens
 
-Machine Learning Project — GIU
+**Spot fraudulent Medicare providers from their claims data.**
 
-Project Overview
+FraudLens is an end-to-end machine learning pipeline that flags Medicare providers likely to be committing fraud. It works from beneficiary demographics, inpatient and outpatient claims, and provider-level fraud labels (`PotentialFraud`).
 
-This project focuses on detecting fraudulent Medicare providers using machine learning techniques.
-The dataset contains:
+## What it does
 
-Beneficiary demographic data
+- Data quality assessment and exploratory data analysis
+- Provider-level feature engineering from raw claims
+- Handling of severe class imbalance (SMOTE + class weighting)
+- Model selection and evaluation on imbalance-aware metrics
+- Error analysis of false positives and false negatives
 
-Outpatient and inpatient claims
+## Results
 
-Provider-level fraud labels (PotentialFraud)
+The best model is **Logistic Regression**:
 
-The goal is to build a fully reproducible, end-to-end fraud detection system, including:
+| Metric | Score |
+|---|---|
+| PR-AUC | 0.743 |
+| Recall | 0.861 |
+| F1-score | 0.592 |
+| ROC-AUC | 0.952 |
 
-Data quality assessment
+It was chosen for its strong imbalanced-data performance, interpretability, auditability and stable cross-validation results.
 
-Exploratory Data Analysis (EDA)
+| Model | PR-AUC | Notes |
+|---|---|---|
+| Random Forest | 0.699 | Strong precision, robust, less interpretable |
+| Gradient Boosting | 0.712 | High recall, moderate precision |
+| Decision Tree | 0.520 | Overfits easily, baseline only |
+| SVM | 0.474 | Very high recall but poor precision |
 
-Feature engineering at provider level
+## Error analysis
 
-Handling severe class imbalance
+- **False positives** (legitimate providers flagged) tend to have unusually high average reimbursement, abnormal inpatient ratios, or a heavy chronic-condition patient mix.
+- **False negatives** (fraud missed) look statistically "normal", with reimbursement patterns close to legitimate providers.
 
-Algorithm selection & model evaluation
+These point to where future features can improve detection.
 
-Error analysis
+## Tech stack
 
-Comprehensive documentation
+Python 3.10+, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, imbalanced-learn.
 
-This work corresponds to Milestone 2 of the Machine Learning Course project.
+## Team
 
-Team Members
-Name	          ID	    
-Youssef Wael	—	2003523
-Omar Hefny	—	7002643
-Ahmed Tamer	—	10002610
-Jumana Hanafy - 13007113
-
-
-Summary of Results
-
-After extensive exploration and multiple modeling experiments, the following insights and conclusions were reached:
-
-Best Performing Model: Logistic Regression
-
-PR-AUC: 0.743 (Highest across all models)
-
-Recall: 0.861 (Critical for fraud detection)
-
-F1-score: 0.592
-
-ROC-AUC: 0.952
-
-Logistic Regression was chosen as the final model due to:
-
-Strong performance on imbalanced metrics
-
-Simplicity & interpretability
-
-Auditability & transparency
-
-Stable cross-validation performance
-
-Consistent results with SMOTE + class weighting
-
-Supporting Models
-Model	PR-AUC	Notes
-Random Forest	0.699	Strong precision, robust, less interpretable
-Gradient Boosting	0.712	High recall, moderate precision
-Decision Tree	0.520	Overfits easily, baseline only
-SVM	0.474	Very high recall but poor precision
-Error Analysis
-
-False Positives (legitimate providers flagged): associated with
-
-unusually high average reimbursement
-
-abnormal inpatient ratios
-
-heavy chronic-condition beneficiary mix
-
-False Negatives (fraud not detected):
-
-appear statistically “normal”
-
-similar reimbursement patterns to legitimate providers
-
-These insights guide future feature improvements.
-
-Technologies & Libraries Used
-
-Python 3.10+
-
-Pandas — Data manipulation
-
-NumPy — Numerical operations
-
-Matplotlib & Seaborn — Visualization
-
-Scikit-learn — Modeling & evaluation
-
-Imbalanced-learn (SMOTE) — Class imbalance handling
+Youssef Wael, Omar Hefny, Ahmed Tamer, Jumana Hanafy.
